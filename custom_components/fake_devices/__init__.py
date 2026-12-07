@@ -14,7 +14,6 @@ from awesomeversion.awesomeversion import AwesomeVersion
 from homeassistant.const import (
     CONF_MAC,
     CONF_NAME,
-    Platform,
     __version__ as HA_VERSION,  # noqa: N812
 )
 from homeassistant.exceptions import ConfigEntryError
@@ -43,8 +42,6 @@ _LOGGER = logging.getLogger(__name__)
 
 SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
-PLATFORMS: list[Platform] = []
-
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:  # noqa: ARG001
     """Integration setup."""
@@ -63,7 +60,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:  # noqa:
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: ConfigEntry,
-) -> bool:
+) -> None:
     """Set up this integration using UI."""
     url = entry.data.get(CONF_ADVANCED, {}).get(CONF_URL)
 
@@ -99,22 +96,9 @@ async def async_setup_entry(
         configuration_url=url,
     )
 
-    entry.async_on_unload(entry.add_update_listener(async_reload_entry))
-
-    return True
-
 
 async def async_unload_entry(
     hass: HomeAssistant,
     entry: ConfigEntry,
-) -> bool:
-    """Unload a config entry."""
-    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
-
-
-async def async_reload_entry(
-    hass: HomeAssistant,
-    entry: ConfigEntry,
 ) -> None:
-    """Reload config entry."""
-    await hass.config_entries.async_reload(entry.entry_id)
+    """Unload a config entry without entity platforms."""

@@ -1,18 +1,17 @@
 """Test creation and reconfiguration with MAC addresses."""
 
 from typing import Any
+from unittest.mock import patch
 
+import probatio
 import pytest
-import voluptuous as vol
 from custom_components.fake_devices.const import CONF_ADVANCED, CONF_URL, DOMAIN
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from homeassistant.const import CONF_MAC, CONF_NAME
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import device_registry as dr
-
-pytestmark = pytest.mark.usefixtures("enable_custom_integrations")
 
 
 async def test_user_form(hass: HomeAssistant) -> None:
@@ -28,7 +27,7 @@ async def test_user_form(hass: HomeAssistant) -> None:
         for field in result["data_schema"].schema[CONF_ADVANCED].schema.schema
         if field.schema == CONF_MAC
     )
-    assert isinstance(mac_field, vol.Optional)
+    assert isinstance(mac_field, probatio.Optional)
     assert CONF_MAC not in result["data_schema"].schema
 
 
@@ -175,10 +174,14 @@ async def test_reconfigure_mac(
     }
     if new_mac is not None:
         user_input[CONF_ADVANCED][CONF_MAC] = new_mac
-    result = await hass.config_entries.flow.async_configure(
-        result["flow_id"], user_input
-    )
-    await hass.async_block_till_done()
+    with patch.object(
+        hass.config_entries, "async_reload", wraps=hass.config_entries.async_reload
+    ) as reload_entry:
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], user_input
+        )
+        await hass.async_block_till_done()
+    reload_entry.assert_awaited_once_with(entry.entry_id)
 
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reconfigure_successful"
