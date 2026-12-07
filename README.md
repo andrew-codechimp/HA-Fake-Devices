@@ -3,7 +3,7 @@
 
 [![GitHub Activity][commits-shield]][commits]
 [![Downloads][download-latest-shield]]()
-[![Installs][marketplace-installs-shield]][hacs-install]
+[![Installs][marketplace-installs-shield]][marketplace-install]
 [![marketplace][marketplacebadge]][marketplace]
 [![License][license-shield]](LICENSE)
 
@@ -24,11 +24,11 @@ _Please ⭐ this repo on [GitHub][repository] if you find it useful_
 ![Device Creation](https://raw.githubusercontent.com/andrew-codechimp/HA-Fake-Devices/main/images/configuration.png "Device Creation")
 
 <!-- ha-marketplace:exclude-start -->
-## Marketplace/HACS Installation
+## Installation
 
-[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=andrew-codechimp&repository=HA-Fake-Devices&category=Integration)
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=andrew-codechimp&repository=HA-Fake-Devices&category=Integration)
 
-Or search for Fake Devices within Marketplace/HACS.
+Or search for Fake Devices within Marketplace.
 <!-- ha-marketplace:exclude-end -->
 
 [repository]: https://github.com/andrew-codechimp/HA-Fake-Devices
@@ -38,6 +38,5 @@ Or search for Fake Devices within Marketplace/HACS.
 [download-latest-shield]: https://img.shields.io/github/downloads/andrew-codechimp/HA-Fake-Devices/latest/total?style=for-the-badge
 [marketplace-installs-shield]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&query=%24.fake_devices.total&style=for-the-badge&label=Marketplace%20installs
 [marketplace-install]: https://my.home-assistant.io/redirect/marketplace_repository/?owner=andrew-codechimp&repository=fake_devices&category=integration
-[hacs-install]: https://my.home-assistant.io/redirect/hacs_repository/?owner=andrew-codechimp&repository=HA-Fake-Devices&category=Integration
 [marketplace]: https://home-assistant.io/integrations/marketplace
 [marketplacebadge]: https://img.shields.io/badge/Marketplace-Default-41BDF5.svg?style=for-the-badge

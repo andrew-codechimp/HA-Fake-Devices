@@ -2,14 +2,12 @@
 
 import pytest
 from custom_components.fake_devices.const import CONF_ADVANCED, CONF_URL, DOMAIN
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_MAC, CONF_NAME
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
-
-pytestmark = pytest.mark.usefixtures("enable_custom_integrations")
 
 
 @pytest.mark.parametrize(
@@ -50,7 +48,7 @@ async def test_setup_and_reload(
 async def test_invalid_saved_mac(
     hass: HomeAssistant,
     device_registry: dr.DeviceRegistry,
-    mac_address: str,
+    mac_address: str | int,
 ) -> None:
     """Malformed saved addresses produce a translated setup failure."""
     entry = MockConfigEntry(

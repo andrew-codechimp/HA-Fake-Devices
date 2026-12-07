@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-import voluptuous as vol
+import probatio
 
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_MAC, CONF_NAME
@@ -24,20 +24,20 @@ from .const import (
     DOMAIN,
 )
 
-USER_SCHEMA = vol.Schema(
+USER_SCHEMA = probatio.Schema(
     {
-        vol.Required(CONF_NAME): str,
-        vol.Optional(CONF_MANUFACTURER): str,
-        vol.Optional(CONF_MODEL): str,
-        vol.Optional(CONF_SERIAL_NUMBER): str,
-        vol.Required(CONF_ADVANCED): section(
-            vol.Schema(
+        probatio.Required(CONF_NAME): str,
+        probatio.Optional(CONF_MANUFACTURER): str,
+        probatio.Optional(CONF_MODEL): str,
+        probatio.Optional(CONF_SERIAL_NUMBER): str,
+        probatio.Required(CONF_ADVANCED): section(
+            probatio.Schema(
                 {
-                    vol.Optional(CONF_MODEL_ID): str,
-                    vol.Optional(CONF_HW_VERSION): str,
-                    vol.Optional(CONF_SW_VERION): str,
-                    vol.Optional(CONF_URL): str,
-                    vol.Optional(CONF_MAC): str,
+                    probatio.Optional(CONF_MODEL_ID): str,
+                    probatio.Optional(CONF_HW_VERSION): str,
+                    probatio.Optional(CONF_SW_VERION): str,
+                    probatio.Optional(CONF_URL): str,
+                    probatio.Optional(CONF_MAC): str,
                 }
             ),
             {"collapsed": True},
@@ -137,7 +137,7 @@ class FakeDevicesFlowHandler(ConfigFlow, domain=DOMAIN):
                         )
                     break
 
-            self.hass.config_entries.async_update_entry(
+            return self.async_update_reload_and_abort(
                 config_entry,
                 title=user_input[CONF_NAME],
                 data={
@@ -159,9 +159,8 @@ class FakeDevicesFlowHandler(ConfigFlow, domain=DOMAIN):
                         CONF_URL: user_input.get(CONF_ADVANCED, {}).get(CONF_URL),
                     },
                 },
+                reason="reconfigure_successful",
             )
-            await self.hass.config_entries.async_reload(config_entry.entry_id)
-            return self.async_abort(reason="reconfigure_successful")
         return self.async_show_form(
             step_id="reconfigure",
             data_schema=self.add_suggested_values_to_schema(
