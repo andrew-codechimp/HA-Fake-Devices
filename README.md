@@ -18,7 +18,9 @@ No entities are created, it's just a device placeholder for using with helpers w
 
 _Please ⭐ this repo on [GitHub][repository] if you find it useful_
 
-[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/yellow_img.png)](https://www.buymeacoffee.com/codechimp)
+<a href="https://www.buymeacoffee.com/codechimp">
+  <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" width="273">
+</a>
 
 
 ![Device Creation](https://raw.githubusercontent.com/andrew-codechimp/HA-Fake-Devices/main/images/configuration.png "Device Creation")
